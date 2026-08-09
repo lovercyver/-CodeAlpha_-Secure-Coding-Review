@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Secure Coding Review Lab</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b0f14;
+            color: #e6edf3;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #111820;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid #30363d;
+        }
+
+        header h1 {
+            color: #58a6ff;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #8b949e;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .warning {
+            background: #241b00;
+            border: 1px solid #9e6a03;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .warning h3 {
+            color: #d29922;
+            margin-bottom: 8px;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111820;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .card h2 {
+            color: #58a6ff;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #8b949e;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #c9d1d9;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #0d1117;
+            color: white;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #238636;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2ea043;
+        }
+
+        .result {
+            margin-top: 25px;
+            background: #010409;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .result h2 {
+            color: #58a6ff;
+            margin-bottom: 12px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #c9d1d9;
+            line-height: 1.5;
+        }
+
+        .vulnerabilities {
+            margin-top: 25px;
+            background: #111820;
+            border: 1px solid #30363d;
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .vulnerabilities h2 {
+            color: #f85149;
+            margin-bottom: 15px;
+        }
+
+        .vulnerabilities ul {
+            margin-left: 25px;
+            line-height: 2;
+            color: #c9d1d9;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #8b949e;
+        }
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 95%;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <h1>Secure Coding Review Lab</h1>
+
+    <p>
+        Flask Vulnerability Testing Environment
+    </p>
+
+</header>
+
+
+<div class="container">
+
+    <div class="warning">
+
+        <h3>⚠ Security Testing Application</h3>
+
+        <p>
+            This application intentionally contains vulnerable
+            code for static analysis and secure-coding training.
+            Run it only in your local laboratory environment.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard">
+
+
+        <!-- Ping -->
+
+        <div class="card">
+
+            <h2>Network Ping</h2>
+
+            <p>
+                Demonstrates command execution handling.
+            </p>
+
+            <form action="/ping" method="POST">
+
+                <label>Host</label>
+
+                <input
+                    type="text"
+                    name="host"
+                    placeholder="127.0.0.1"
+                    required
+                >
+
+                <button type="submit">
+                    Run Ping
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Calculator -->
+
+        <div class="card">
+
+            <h2>Calculator</h2>
+
+            <p>
+                Demonstrates unsafe expression evaluation.
+            </p>
+
+            <form action="/calculate" method="POST">
+
+                <label>Expression</label>
+
+                <input
+                    type="text"
+                    name="expression"
+                    placeholder="10 + 20"
+                    required
+                >
+
+                <button type="submit">
+                    Calculate
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Hash -->
+
+        <div class="card">
+
+            <h2>Password Hash</h2>
+
+            <p>
+                Demonstrates the use of a weak hashing
+                algorithm.
+            </p>
+
+            <form action="/hash" method="POST">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter test password"
+                    required
+                >
+
+                <button type="submit">
+                    Generate Hash
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Deserialization -->
+
+        <div class="card">
+
+            <h2>Data Deserialization</h2>
+
+            <p>
+                Demonstrates unsafe deserialization.
+            </p>
+
+            <form action="/deserialize" method="POST">
+
+                <label>Serialized Data</label>
+
+                <input
+                    type="text"
+                    name="data"
+                    placeholder="Test data"
+                    required
+                >
+
+                <button type="submit">
+                    Deserialize
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2>Result</h2>
+
+        <pre>{{ result }}</pre>
+
+    </div>
+
+    {% endif %}
+
+
+    <div class="vulnerabilities">
+
+        <h2>Bandit Review Targets</h2>
+
+        <ul>
+
+            <li>Hard-coded secret</li>
+
+            <li>MD5 cryptographic hashing</li>
+
+            <li>Unsafe pickle deserialization</li>
+
+            <li>subprocess with shell=True</li>
+
+            <li>Use of eval()</li>
+
+            <li>Flask debug mode</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+
+<footer>
+
+    Secure Coding Review | Python + Flask + Bandit
+
+</footer>
+
+</body>
+
+</html>
